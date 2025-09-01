@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3 uid="uid://dpvtoe8mvtm8d"]
+
+[ext_resource type="PackedScene" uid="uid://beqeknfb322ed" path="res://models/props/keg_decorated.glb" id="1_e3tvq"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_jk1me"]
+size = Vector3(0.545898, 0.278503, 0.289063)
+
+[node name="keg_decorated" type="StaticBody3D"]
+
+[node name="keg_decorated2" parent="." instance=ExtResource("1_e3tvq")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.154205, 0)
+shape = SubResource("BoxShape3D_jk1me")

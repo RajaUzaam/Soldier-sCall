@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3 uid="uid://1077lr7p5ohq"]
+
+[ext_resource type="PackedScene" uid="uid://dps0qrtdyhhpd" path="res://models/props/coin_stack.glb" id="1_ajpx4"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_gp6xr"]
+size = Vector3(0.174774, 0.156372, 0.296875)
+
+[node name="coin_stack" type="StaticBody3D"]
+
+[node name="coin_stack" parent="." instance=ExtResource("1_ajpx4")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.00938416, 0.0879517, 0)
+shape = SubResource("BoxShape3D_gp6xr")

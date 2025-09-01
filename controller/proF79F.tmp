@@ -1,0 +1,135 @@
+[gd_scene load_steps=14 format=3 uid="uid://bs72ogkvdd7d6"]
+
+[ext_resource type="Script" path="res://proto_controller/proto_controller.gd" id="1_ucva2"]
+[ext_resource type="Texture2D" uid="uid://dms137wjfk8wy" path="res://assests/crosshair177.png" id="2_bnc7e"]
+[ext_resource type="Script" path="res://scripts/weapon.gd" id="2_fr8jg"]
+[ext_resource type="PackedScene" uid="uid://bl0ue60mfse16" path="res://weapons/weapon_resources/pistolM.tscn" id="3_elney"]
+[ext_resource type="PackedScene" uid="uid://bisu1we6dq5m4" path="res://scenes/touch_controls.tscn" id="3_gv8k7"]
+[ext_resource type="Script" path="res://scripts/ui.gd" id="3_yw04i"]
+[ext_resource type="Script" path="res://scripts/state_machine.gd" id="5_6h2uk"]
+[ext_resource type="Script" path="res://scripts/idle_player_machine.gd" id="6_oo8kj"]
+[ext_resource type="Script" path="res://scripts/walking_player_machine.gd" id="7_8olml"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_iof21"]
+albedo_color = Color(0.91806, 0.575202, 0.222449, 1)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_ucva2"]
+radius = 0.4
+height = 1.8
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_iof21"]
+radius = 0.4
+height = 1.8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jgmhq"]
+bg_color = Color(1, 0, 0, 0.278431)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+expand_margin_left = 10.0
+expand_margin_top = 1.0
+expand_margin_right = 10.0
+expand_margin_bottom = 1.0
+
+[node name="FPS_Player" type="CharacterBody3D"]
+script = ExtResource("1_ucva2")
+initial_speed = 0.75
+sprint_speed = 1.25
+input_left = "left"
+input_right = "right"
+input_forward = "forward"
+input_back = "backward"
+input_jump = "jump"
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+material_override = SubResource("StandardMaterial3D_iof21")
+cast_shadow = 0
+mesh = SubResource("CapsuleMesh_ucva2")
+
+[node name="Collider" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("CapsuleShape3D_iof21")
+
+[node name="Head" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, 0)
+
+[node name="Camera3D" type="Camera3D" parent="Head"]
+
+[node name="weapon" type="Node3D" parent="Head"]
+script = ExtResource("2_fr8jg")
+BLASTER = ExtResource("3_elney")
+
+[node name="TouchControls" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="TouchControls" parent="TouchControls" instance=ExtResource("3_gv8k7")]
+
+[node name="UI" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+mouse_filter = 1
+script = ExtResource("3_yw04i")
+
+[node name="Crosshair" type="Control" parent="UI"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+mouse_filter = 1
+
+[node name="TextureRect" type="TextureRect" parent="UI/Crosshair"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -18.0
+offset_top = -18.0
+offset_right = 126.0
+offset_bottom = 126.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("2_bnc7e")
+expand_mode = 1
+stretch_mode = 4
+
+[node name="DebugStats" type="Label" parent="UI"]
+visible = false
+layout_mode = 0
+offset_left = 32.0
+offset_top = 24.0
+offset_right = 81.0
+offset_bottom = 51.0
+theme_override_styles/normal = SubResource("StyleBoxFlat_jgmhq")
+text = "FPS: 0"
+
+[node name="StateMachine" type="Node" parent="." node_paths=PackedStringArray("CURRENT_STATE")]
+script = ExtResource("5_6h2uk")
+CURRENT_STATE = NodePath("IdlePlayerState")
+
+[node name="IdlePlayerState" type="Node" parent="StateMachine"]
+script = ExtResource("6_oo8kj")
+
+[node name="WalkingPlayerState" type="Node" parent="StateMachine"]
+script = ExtResource("7_8olml")

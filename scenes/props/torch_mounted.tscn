@@ -1,0 +1,20 @@
+[gd_scene load_steps=3 format=3 uid="uid://cqsk4bjh837ta"]
+
+[ext_resource type="PackedScene" uid="uid://dif22nkkagqj1" path="res://models/props/torch_mounted.glb" id="1_utvpl"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_otwu2"]
+size = Vector3(0.108398, 0.144043, 0.0864258)
+
+[node name="torch_mounted" type="StaticBody3D"]
+
+[node name="torch_mounted2" parent="." instance=ExtResource("1_utvpl")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0275879, 0.0427246)
+shape = SubResource("BoxShape3D_otwu2")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00184546, 0.0788629, 0.0439204)
+light_color = Color(0.93558, 0.932857, 0.423004, 1)
+light_energy = 0.75
+omni_range = 4.0

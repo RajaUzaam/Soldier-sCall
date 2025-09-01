@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3 uid="uid://rn866l7xty3l"]
+
+[ext_resource type="PackedScene" uid="uid://deblqrh6bidwb" path="res://models/building/wall_half_endcap.glb" id="1_c3p7h"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_uv3xf"]
+size = Vector3(0.312012, 0.602356, 0.162109)
+
+[node name="wall_half_endcap" type="StaticBody3D"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.151123, 0.304474, 0.00204468)
+shape = SubResource("BoxShape3D_uv3xf")
+
+[node name="wall_half_endcap2" parent="." instance=ExtResource("1_c3p7h")]

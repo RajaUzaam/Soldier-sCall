@@ -1,0 +1,291 @@
+[gd_scene load_steps=14 format=3 uid="uid://cmpys3pocto6a"]
+
+[ext_resource type="Script" uid="uid://y0mqthq2qrqv" path="res://scripts/settings.gd" id="1_am25x"]
+[ext_resource type="FontFile" uid="uid://bjkj6ac361qvr" path="res://UI/UI_Pack/Font/Kenney Future.ttf" id="1_es4n0"]
+[ext_resource type="Texture2D" uid="uid://bpnx24d7afr6p" path="res://UI/UI_Pack/PNG/Green/Default/button_rectangle_depth_gloss.png" id="2_gis3k"]
+[ext_resource type="FontFile" uid="uid://cth1dngcvejcn" path="res://UI/UI_Pack/Font/Kenney Future Narrow.ttf" id="2_gjs24"]
+[ext_resource type="Texture2D" uid="uid://dtg1yonl4jkaq" path="res://UI/UI_Pack/PNG/Green/Default/button_rectangle_depth_gradient.png" id="3_am25x"]
+[ext_resource type="Texture2D" uid="uid://3gtji6rbibpj" path="res://UI/UI_Pack/PNG/Green/Default/button_rectangle_depth_flat.png" id="4_gjs24"]
+[ext_resource type="Texture2D" uid="uid://tcngsqgspy22" path="res://UI/UI_Pack/PNG/Green/Default/button_rectangle_border.png" id="6_4ppmf"]
+[ext_resource type="PackedScene" uid="uid://c8763fgpy4md0" path="res://scenes/basic_btn_1.tscn" id="7_4ppmf"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4ppmf"]
+bg_color = Color(0, 0, 0, 0.498039)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_wqwn7"]
+texture = ExtResource("6_4ppmf")
+texture_margin_left = 25.0
+texture_margin_top = 25.0
+texture_margin_right = 25.0
+texture_margin_bottom = 25.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_oe2nd"]
+texture = ExtResource("3_am25x")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_7kvyq"]
+texture = ExtResource("4_gjs24")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ql1j0"]
+texture = ExtResource("2_gis3k")
+
+[node name="settings" type="Control"]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+script = ExtResource("1_am25x")
+
+[node name="Panel" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 304.0
+offset_top = 48.0
+offset_right = -304.0
+offset_bottom = -48.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_4ppmf")
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="Panel"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -253.5
+offset_top = -216.5
+offset_right = 253.5
+offset_bottom = 216.5
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/separation = 40
+
+[node name="Title" type="Label" parent="Panel/VBoxContainer2"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 15
+theme_override_fonts/font = ExtResource("1_es4n0")
+theme_override_font_sizes/font_size = 50
+text = "SETTINGS"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="GridContainer" type="GridContainer" parent="Panel/VBoxContainer2"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+columns = 2
+
+[node name="GAME" parent="Panel/VBoxContainer2/GridContainer" instance=ExtResource("7_4ppmf")]
+layout_mode = 2
+text = "GAME"
+
+[node name="AUDIO" parent="Panel/VBoxContainer2/GridContainer" instance=ExtResource("7_4ppmf")]
+layout_mode = 2
+text = "AUDIO"
+
+[node name="GAME_PANEL" type="Panel" parent="Panel/VBoxContainer2"]
+custom_minimum_size = Vector2(388, 200)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_styles/panel = SubResource("StyleBoxTexture_wqwn7")
+
+[node name="HBoxContainer3" type="HBoxContainer" parent="Panel/VBoxContainer2/GAME_PANEL"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -148.0
+offset_top = -73.0
+offset_right = 148.0
+offset_bottom = 73.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel/VBoxContainer2/GAME_PANEL/HBoxContainer3"]
+layout_mode = 2
+size_flags_vertical = 4
+
+[node name="Label3" type="Label" parent="Panel/VBoxContainer2/GAME_PANEL/HBoxContainer3/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_gjs24")
+theme_override_font_sizes/font_size = 18
+text = "FORAWARDS:"
+
+[node name="Label4" type="Label" parent="Panel/VBoxContainer2/GAME_PANEL/HBoxContainer3/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_gjs24")
+theme_override_font_sizes/font_size = 18
+text = "bacwards:"
+
+[node name="Label5" type="Label" parent="Panel/VBoxContainer2/GAME_PANEL/HBoxContainer3/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_gjs24")
+theme_override_font_sizes/font_size = 18
+text = "RIGHT:"
+
+[node name="Label6" type="Label" parent="Panel/VBoxContainer2/GAME_PANEL/HBoxContainer3/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_gjs24")
+theme_override_font_sizes/font_size = 18
+text = "LEFT:"
+
+[node name="Label7" type="Label" parent="Panel/VBoxContainer2/GAME_PANEL/HBoxContainer3/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_gjs24")
+theme_override_font_sizes/font_size = 18
+text = "JUMP:"
+
+[node name="Label8" type="Label" parent="Panel/VBoxContainer2/GAME_PANEL/HBoxContainer3/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_gjs24")
+theme_override_font_sizes/font_size = 18
+text = "SHOOT:"
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="Panel/VBoxContainer2/GAME_PANEL/HBoxContainer3"]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+size_flags_vertical = 4
+
+[node name="forward" type="Button" parent="Panel/VBoxContainer2/GAME_PANEL/HBoxContainer3/VBoxContainer2"]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("1_es4n0")
+theme_override_font_sizes/font_size = 18
+theme_override_styles/hover = SubResource("StyleBoxTexture_oe2nd")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_7kvyq")
+theme_override_styles/normal = SubResource("StyleBoxTexture_ql1j0")
+text = "W"
+
+[node name="backward" type="Button" parent="Panel/VBoxContainer2/GAME_PANEL/HBoxContainer3/VBoxContainer2"]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("1_es4n0")
+theme_override_font_sizes/font_size = 18
+theme_override_styles/hover = SubResource("StyleBoxTexture_oe2nd")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_7kvyq")
+theme_override_styles/normal = SubResource("StyleBoxTexture_ql1j0")
+text = "S"
+
+[node name="right" type="Button" parent="Panel/VBoxContainer2/GAME_PANEL/HBoxContainer3/VBoxContainer2"]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("1_es4n0")
+theme_override_font_sizes/font_size = 18
+theme_override_styles/hover = SubResource("StyleBoxTexture_oe2nd")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_7kvyq")
+theme_override_styles/normal = SubResource("StyleBoxTexture_ql1j0")
+text = "D"
+
+[node name="left" type="Button" parent="Panel/VBoxContainer2/GAME_PANEL/HBoxContainer3/VBoxContainer2"]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("1_es4n0")
+theme_override_font_sizes/font_size = 18
+theme_override_styles/hover = SubResource("StyleBoxTexture_oe2nd")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_7kvyq")
+theme_override_styles/normal = SubResource("StyleBoxTexture_ql1j0")
+text = "A"
+
+[node name="jump" type="Button" parent="Panel/VBoxContainer2/GAME_PANEL/HBoxContainer3/VBoxContainer2"]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("1_es4n0")
+theme_override_font_sizes/font_size = 18
+theme_override_styles/hover = SubResource("StyleBoxTexture_oe2nd")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_7kvyq")
+theme_override_styles/normal = SubResource("StyleBoxTexture_ql1j0")
+text = "SPACE"
+
+[node name="sprint" type="Button" parent="Panel/VBoxContainer2/GAME_PANEL/HBoxContainer3/VBoxContainer2"]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("1_es4n0")
+theme_override_font_sizes/font_size = 18
+theme_override_styles/hover = SubResource("StyleBoxTexture_oe2nd")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_7kvyq")
+theme_override_styles/normal = SubResource("StyleBoxTexture_ql1j0")
+text = "shift"
+
+[node name="AUDIO_PANEL" type="Panel" parent="Panel/VBoxContainer2"]
+visible = false
+custom_minimum_size = Vector2(388, 50)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_styles/panel = SubResource("StyleBoxTexture_wqwn7")
+
+[node name="HBoxContainer3" type="HBoxContainer" parent="Panel/VBoxContainer2/AUDIO_PANEL"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -148.0
+offset_top = -25.5
+offset_right = 148.0
+offset_bottom = 25.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel/VBoxContainer2/AUDIO_PANEL/HBoxContainer3"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="Label2" type="Label" parent="Panel/VBoxContainer2/AUDIO_PANEL/HBoxContainer3/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_gjs24")
+theme_override_font_sizes/font_size = 18
+text = "MASTER:"
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="Panel/VBoxContainer2/AUDIO_PANEL/HBoxContainer3"]
+layout_mode = 2
+size_flags_vertical = 4
+
+[node name="masterSound" type="HSlider" parent="Panel/VBoxContainer2/AUDIO_PANEL/HBoxContainer3/VBoxContainer2"]
+custom_minimum_size = Vector2(192, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+value = 100.0
+
+[node name="GOBACK" parent="Panel/VBoxContainer2" instance=ExtResource("7_4ppmf")]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "GO BACK"
+
+[connection signal="pressed" from="Panel/VBoxContainer2/GridContainer/GAME" to="." method="_on_game_pressed"]
+[connection signal="pressed" from="Panel/VBoxContainer2/GridContainer/AUDIO" to="." method="_on_audio_pressed"]
+[connection signal="value_changed" from="Panel/VBoxContainer2/AUDIO_PANEL/HBoxContainer3/VBoxContainer2/masterSound" to="." method="_on_master_sound_value_changed"]
+[connection signal="pressed" from="Panel/VBoxContainer2/GOBACK" to="." method="_on_goback_pressed"]

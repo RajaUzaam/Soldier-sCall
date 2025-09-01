@@ -1,0 +1,163 @@
+[gd_scene load_steps=9 format=3 uid="uid://cuxdtuswdltwb"]
+
+[ext_resource type="FontFile" uid="uid://bjkj6ac361qvr" path="res://UI/UI_Pack/Font/Kenney Future.ttf" id="1_3kg86"]
+[ext_resource type="Script" uid="uid://833kwbwx73r4" path="res://scripts/network_ui.gd" id="1_bun5o"]
+[ext_resource type="Texture2D" uid="uid://spuqx6e3bhcl" path="res://assests/Screenshot 2025-02-27 005826.png" id="2_kk4xq"]
+[ext_resource type="FontFile" uid="uid://cth1dngcvejcn" path="res://UI/UI_Pack/Font/Kenney Future Narrow.ttf" id="5_c46y1"]
+[ext_resource type="Texture2D" uid="uid://tcngsqgspy22" path="res://UI/UI_Pack/PNG/Green/Default/button_rectangle_border.png" id="6_rp8so"]
+[ext_resource type="PackedScene" uid="uid://c8763fgpy4md0" path="res://scenes/basic_btn_1.tscn" id="7_2msr6"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_jo5u3"]
+texture = ExtResource("2_kk4xq")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_j13j7"]
+texture = ExtResource("6_rp8so")
+texture_margin_left = 14.0
+
+[node name="NetworkUI" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_bun5o")
+
+[node name="Panel" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_jo5u3")
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="Panel"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -253.5
+offset_top = -216.5
+offset_right = 253.5
+offset_bottom = 216.5
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/separation = 40
+
+[node name="Title" type="Label" parent="Panel/VBoxContainer2"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 15
+theme_override_fonts/font = ExtResource("1_3kg86")
+theme_override_font_sizes/font_size = 50
+text = "STRIKE FIELD"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel/VBoxContainer2"]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Panel/VBoxContainer2/VBoxContainer"]
+layout_mode = 2
+
+[node name="HOST" parent="Panel/VBoxContainer2/VBoxContainer/HBoxContainer" instance=ExtResource("7_2msr6")]
+layout_mode = 2
+text = "HOST"
+
+[node name="JOIN" parent="Panel/VBoxContainer2/VBoxContainer/HBoxContainer" instance=ExtResource("7_2msr6")]
+layout_mode = 2
+text = "JOIN"
+
+[node name="LEAVE" parent="Panel/VBoxContainer2/VBoxContainer/HBoxContainer" instance=ExtResource("7_2msr6")]
+layout_mode = 2
+text = "LEAVE"
+
+[node name="IP" type="LineEdit" parent="Panel/VBoxContainer2/VBoxContainer"]
+custom_minimum_size = Vector2(384, 64)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_colors/caret_color = Color(0, 0, 0, 1)
+theme_override_colors/font_placeholder_color = Color(0, 0, 0, 1)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("5_c46y1")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxTexture_j13j7")
+text = "localhost"
+placeholder_text = "IP ADDRESS..."
+
+[node name="PORT" type="LineEdit" parent="Panel/VBoxContainer2/VBoxContainer"]
+custom_minimum_size = Vector2(384, 64)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_colors/caret_color = Color(0, 0, 0, 1)
+theme_override_colors/font_placeholder_color = Color(0, 0, 0, 1)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("5_c46y1")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxTexture_j13j7")
+text = "8080"
+placeholder_text = "PORT..."
+
+[node name="USERNAME" type="LineEdit" parent="Panel/VBoxContainer2/VBoxContainer"]
+custom_minimum_size = Vector2(384, 64)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_colors/caret_color = Color(0, 0, 0, 1)
+theme_override_colors/font_placeholder_color = Color(0, 0, 0, 1)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("5_c46y1")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxTexture_j13j7")
+placeholder_text = "USERNAME..."
+
+[node name="connectionFailedScreen" type="Panel" parent="Panel"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel/connectionFailedScreen"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -315.5
+offset_top = -62.5
+offset_right = 315.5
+offset_bottom = 62.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="connectionFailed" type="Label" parent="Panel/connectionFailedScreen/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 15
+theme_override_fonts/font = ExtResource("1_3kg86")
+theme_override_font_sizes/font_size = 50
+text = "Connection failed"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CLOSE" parent="Panel/connectionFailedScreen/VBoxContainer" instance=ExtResource("7_2msr6")]
+layout_mode = 2
+text = "CLOSE"
+
+[connection signal="pressed" from="Panel/VBoxContainer2/VBoxContainer/HBoxContainer/HOST" to="." method="_on_host_pressed"]
+[connection signal="pressed" from="Panel/VBoxContainer2/VBoxContainer/HBoxContainer/JOIN" to="." method="_on_join_pressed"]
+[connection signal="pressed" from="Panel/VBoxContainer2/VBoxContainer/HBoxContainer/LEAVE" to="." method="_on_leave_pressed"]
+[connection signal="pressed" from="Panel/connectionFailedScreen/VBoxContainer/CLOSE" to="." method="_on_close_pressed"]

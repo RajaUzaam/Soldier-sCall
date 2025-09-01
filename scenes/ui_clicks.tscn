@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3 uid="uid://by71xbt07ypq1"]
+
+[ext_resource type="AudioStream" uid="uid://cmw17xiamlci1" path="res://UI/UI_Audio/Audio/switch5.ogg" id="1_ovdhx"]
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer"]
+process_mode = 3
+stream = ExtResource("1_ovdhx")

@@ -1,0 +1,9 @@
+[gd_scene load_steps=2 format=3 uid="uid://doje55c2spmrf"]
+
+[ext_resource type="Texture2D" uid="uid://cxucodhnjduol" path="res://assests/bulletDecal.png" id="1_wirq1"]
+
+[node name="bulletDecal" type="Decal"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.000454783, -0.00586647, 0.00198531)
+size = Vector3(0.05, 0.2, 0.05)
+texture_albedo = ExtResource("1_wirq1")
+emission_energy = 2.0

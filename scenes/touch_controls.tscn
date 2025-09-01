@@ -1,0 +1,20 @@
+[gd_scene load_steps=3 format=3 uid="uid://bisu1we6dq5m4"]
+
+[ext_resource type="Script" uid="uid://4f7p028sffrw" path="res://scripts/touch_controls.gd" id="1_7mq5p"]
+[ext_resource type="PackedScene" uid="uid://dmr0fcamx7t56" path="res://addons/virtual_joystick/virtual_joystick_scene.tscn" id="1_cr1os"]
+
+[node name="TouchControls" type="CanvasLayer"]
+script = ExtResource("1_7mq5p")
+
+[node name="Virtual Joystick" parent="." instance=ExtResource("1_cr1os")]
+offset_left = 24.0
+offset_top = -400.0
+offset_right = 324.0
+offset_bottom = -100.0
+scale = Vector2(1.25, 1.25)
+joystick_mode = 1
+visibility_mode = 1
+action_left = "left"
+action_right = "right"
+action_up = "forward"
+action_down = "backward"

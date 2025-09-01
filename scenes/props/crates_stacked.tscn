@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3 uid="uid://d4jmquvhaji5"]
+
+[ext_resource type="PackedScene" uid="uid://b4qbyr3yqdk0q" path="res://models/props/crates_stacked.glb" id="1_dh424"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_igyog"]
+size = Vector3(0.330078, 0.301025, 0.326782)
+
+[node name="crates_stacked" type="StaticBody3D"]
+
+[node name="crates_stacked2" parent="." instance=ExtResource("1_dh424")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.154663, -0.00946045)
+shape = SubResource("BoxShape3D_igyog")

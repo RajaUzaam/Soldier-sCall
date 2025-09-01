@@ -1,0 +1,79 @@
+[gd_scene load_steps=7 format=3 uid="uid://dcksbn8vial2u"]
+
+[ext_resource type="Texture2D" uid="uid://spuqx6e3bhcl" path="res://assests/Screenshot 2025-02-27 005826.png" id="1_ngj7m"]
+[ext_resource type="Script" uid="uid://bssheinlsl6pd" path="res://scripts/lobby.gd" id="1_xq2sj"]
+[ext_resource type="FontFile" uid="uid://bjkj6ac361qvr" path="res://UI/UI_Pack/Font/Kenney Future.ttf" id="2_4rowq"]
+[ext_resource type="PackedScene" uid="uid://c8763fgpy4md0" path="res://scenes/basic_btn_1.tscn" id="4_pc087"]
+[ext_resource type="PackedScene" uid="uid://cmpys3pocto6a" path="res://scenes/settings.tscn" id="7_omrgh"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4sklw"]
+texture = ExtResource("1_ngj7m")
+
+[node name="Lobby" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_xq2sj")
+
+[node name="Mainlobby" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_4sklw")
+
+[node name="Mainlobby" type="VBoxContainer" parent="Mainlobby"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -253.5
+offset_top = -148.5
+offset_right = 253.5
+offset_bottom = 148.5
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/separation = 40
+
+[node name="Title" type="Label" parent="Mainlobby/Mainlobby"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 15
+theme_override_fonts/font = ExtResource("2_4rowq")
+theme_override_font_sizes/font_size = 50
+text = "STRIKE FIELD"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Mainlobby/Mainlobby"]
+layout_mode = 2
+
+[node name="1V1" parent="Mainlobby/Mainlobby/VBoxContainer" instance=ExtResource("4_pc087")]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "1V1"
+
+[node name="SETTINGS" parent="Mainlobby/Mainlobby/VBoxContainer" instance=ExtResource("4_pc087")]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "SETTINGS"
+
+[node name="QUIT" parent="Mainlobby/Mainlobby/VBoxContainer" instance=ExtResource("4_pc087")]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "QUIT"
+
+[node name="settings" parent="Mainlobby" node_paths=PackedStringArray("goback_parent") instance=ExtResource("7_omrgh")]
+visible = false
+layout_mode = 1
+goback_parent = NodePath("../Mainlobby")

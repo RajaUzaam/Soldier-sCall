@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3 uid="uid://bfewktdm6p4g7"]
+
+[ext_resource type="PackedScene" uid="uid://djcsk51rcqsty" path="res://models/props/banner_mounted.glb" id="1_eqra7"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_4sidv"]
+size = Vector3(0.3, 0.3, 0.1)
+
+[node name="banner_mounted" type="StaticBody3D"]
+
+[node name="banner_mounted" parent="." instance=ExtResource("1_eqra7")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35, 0.051)
+shape = SubResource("BoxShape3D_4sidv")

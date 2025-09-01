@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3 uid="uid://dkhc23s1638s1"]
+
+[ext_resource type="PackedScene" uid="uid://bl8klsngmubn2" path="res://models/props/sword_shield.glb" id="1_iwo6c"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_7vfbw"]
+size = Vector3(0.246094, 0.255859, 0.0599365)
+
+[node name="sword_shield" type="StaticBody3D"]
+
+[node name="sword_shield" parent="." instance=ExtResource("1_iwo6c")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0195313, 0.00653076)
+shape = SubResource("BoxShape3D_7vfbw")

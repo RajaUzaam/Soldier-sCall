@@ -1,0 +1,191 @@
+[gd_scene load_steps=12 format=3 uid="uid://dsc4axqmr6mly"]
+
+[ext_resource type="Script" uid="uid://baa1m7ljsy8dt" path="res://scripts/ui.gd" id="1_n31oh"]
+[ext_resource type="Texture2D" uid="uid://dms137wjfk8wy" path="res://assests/crosshair177.png" id="2_wsb5h"]
+[ext_resource type="FontFile" uid="uid://cth1dngcvejcn" path="res://UI/UI_Pack/Font/Kenney Future Narrow.ttf" id="3_g4s8q"]
+[ext_resource type="Texture2D" uid="uid://d04nf6wy1nut1" path="res://assests/Skull 0021.png" id="4_17uas"]
+[ext_resource type="Texture2D" uid="uid://du3fbtr1td1kk" path="res://assests/target.png" id="5_1c0bc"]
+[ext_resource type="Texture2D" uid="uid://cpycf26e481sr" path="res://assests/shadedDark33.png" id="6_2tylp"]
+[ext_resource type="PackedScene" uid="uid://co4r7q6wx05hb" path="res://scenes/pause_menu.tscn" id="7_7wyo6"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_p7wxq"]
+texture = ExtResource("4_17uas")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_1jr8s"]
+texture = ExtResource("5_1c0bc")
+region_rect = Rect2(80, 82.135, 352, 350.053)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_y6wb6"]
+bg_color = Color(0, 1, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hqmfw"]
+bg_color = Color(0, 1, 0.6, 1)
+
+[node name="PlayerUI" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+script = ExtResource("1_n31oh")
+
+[node name="Crosshair" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+mouse_filter = 1
+
+[node name="TextureRect" type="TextureRect" parent="Crosshair"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -18.0
+offset_top = -18.0
+offset_right = 126.0
+offset_bottom = 126.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("2_wsb5h")
+expand_mode = 1
+stretch_mode = 4
+
+[node name="PlayerStats" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="PlayerStats"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 50
+theme_override_constants/margin_top = 25
+theme_override_constants/margin_right = 50
+theme_override_constants/margin_bottom = 50
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PlayerStats/MarginContainer"]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+
+[node name="DebugStats" type="Label" parent="PlayerStats/MarginContainer/HBoxContainer"]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+text = "FPS: 0"
+
+[node name="deaths" type="Label" parent="PlayerStats/MarginContainer/HBoxContainer"]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_g4s8q")
+theme_override_font_sizes/font_size = 36
+theme_override_styles/normal = SubResource("StyleBoxTexture_p7wxq")
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 1
+text_overrun_behavior = 3
+
+[node name="kills" type="Label" parent="PlayerStats/MarginContainer/HBoxContainer"]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_g4s8q")
+theme_override_font_sizes/font_size = 36
+theme_override_styles/normal = SubResource("StyleBoxTexture_1jr8s")
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ordnance_info" type="VBoxContainer" parent="PlayerStats/MarginContainer"]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 8
+
+[node name="WeaponName" type="Label" parent="PlayerStats/MarginContainer/ordnance_info"]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 8
+text = "AK470"
+
+[node name="CurrentAmmo" type="Label" parent="PlayerStats/MarginContainer/ordnance_info"]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 8
+text = "1000
+"
+
+[node name="hpRecords" type="VBoxContainer" parent="PlayerStats/MarginContainer"]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 8
+
+[node name="sheildBar" type="ProgressBar" parent="PlayerStats/MarginContainer/hpRecords"]
+custom_minimum_size = Vector2(400, 5)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 8
+theme_override_styles/fill = SubResource("StyleBoxFlat_y6wb6")
+value = 100.0
+show_percentage = false
+
+[node name="healthBar" type="ProgressBar" parent="PlayerStats/MarginContainer/hpRecords"]
+custom_minimum_size = Vector2(400, 20)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 8
+theme_override_styles/fill = SubResource("StyleBoxFlat_hqmfw")
+value = 60.0
+show_percentage = false
+
+[node name="OnscreenControls" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="OnscreenControls"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 50
+theme_override_constants/margin_top = 25
+theme_override_constants/margin_right = 50
+theme_override_constants/margin_bottom = 50
+
+[node name="pause_menu" type="TextureButton" parent="OnscreenControls/MarginContainer"]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+texture_normal = ExtResource("6_2tylp")
+
+[node name="PauseMenu" parent="." instance=ExtResource("7_7wyo6")]
+visible = false
+layout_mode = 1

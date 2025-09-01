@@ -1,0 +1,50 @@
+[gd_scene load_steps=10 format=3 uid="uid://c8763fgpy4md0"]
+
+[ext_resource type="FontFile" uid="uid://cth1dngcvejcn" path="res://UI/UI_Pack/Font/Kenney Future Narrow.ttf" id="1_7tljb"]
+[ext_resource type="Texture2D" uid="uid://bpnx24d7afr6p" path="res://UI/UI_Pack/PNG/Green/Default/button_rectangle_depth_gloss.png" id="2_omwkg"]
+[ext_resource type="Texture2D" uid="uid://dtg1yonl4jkaq" path="res://UI/UI_Pack/PNG/Green/Default/button_rectangle_depth_gradient.png" id="3_v8m7n"]
+[ext_resource type="Texture2D" uid="uid://3gtji6rbibpj" path="res://UI/UI_Pack/PNG/Green/Default/button_rectangle_depth_flat.png" id="4_0ur0t"]
+[ext_resource type="Script" uid="uid://de7h7oosko5cn" path="res://scripts/basic_btn_1.gd" id="5_omwkg"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_gqecv"]
+texture = ExtResource("2_omwkg")
+texture_margin_left = 10.0
+modulate_color = Color(0.341176, 0.341176, 0.341176, 0.784314)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_shttm"]
+texture = ExtResource("3_v8m7n")
+texture_margin_left = 10.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_bnchx"]
+texture = ExtResource("4_0ur0t")
+texture_margin_left = 10.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_lvokf"]
+texture = ExtResource("2_omwkg")
+texture_margin_left = 10.0
+
+[node name="basicBtn1" type="Button"]
+custom_minimum_size = Vector2(192, 64)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -66.0
+offset_top = -18.0
+offset_right = 66.0
+offset_bottom = 18.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("1_7tljb")
+theme_override_font_sizes/font_size = 28
+theme_override_styles/disabled = SubResource("StyleBoxTexture_gqecv")
+theme_override_styles/hover = SubResource("StyleBoxTexture_shttm")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_bnchx")
+theme_override_styles/normal = SubResource("StyleBoxTexture_lvokf")
+text = "TEST123"
+script = ExtResource("5_omwkg")
+
+[connection signal="pressed" from="." to="." method="_on_pressed"]

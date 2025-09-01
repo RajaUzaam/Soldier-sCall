@@ -1,0 +1,124 @@
+[gd_scene load_steps=18 format=3 uid="uid://bs72ogkvdd7d6"]
+
+[ext_resource type="Script" uid="uid://d3jsiqg65217w" path="res://controller/FPS_Player.gd" id="1_ucva2"]
+[ext_resource type="PackedScene" uid="uid://b7l6i3e4q2alq" path="res://scenes/weapon.tscn" id="3_1rgqw"]
+[ext_resource type="PackedScene" uid="uid://bisu1we6dq5m4" path="res://scenes/touch_controls.tscn" id="3_gv8k7"]
+[ext_resource type="Script" uid="uid://cdajfqe12v8de" path="res://scripts/state_machine.gd" id="5_6h2uk"]
+[ext_resource type="Script" uid="uid://ddlv0id0jfl2l" path="res://scripts/idle_player_machine.gd" id="6_oo8kj"]
+[ext_resource type="Script" uid="uid://nay3uyyg473" path="res://scripts/walking_player_machine.gd" id="7_8olml"]
+[ext_resource type="Script" uid="uid://jid3ubsujvga" path="res://resources/healthComp.gd" id="10_uba6a"]
+[ext_resource type="PackedScene" uid="uid://dsc4axqmr6mly" path="res://scenes/player_ui.tscn" id="11_uybqr"]
+[ext_resource type="FontFile" uid="uid://cth1dngcvejcn" path="res://UI/UI_Pack/Font/Kenney Future Narrow.ttf" id="12_jqsml"]
+[ext_resource type="Script" uid="uid://c2ld42oxsvfi" path="res://scripts/jumping_player_state.gd" id="15_h3icc"]
+[ext_resource type="Script" uid="uid://du17v301du747" path="res://scripts/sprinting_player_state.gd" id="16_6lwow"]
+[ext_resource type="AudioStream" uid="uid://dy4wmh40h5a4d" path="res://assests/walking.ogg" id="16_7dwj8"]
+[ext_resource type="AudioStream" uid="uid://818nb63lxs7v" path="res://assests/sprinting.ogg" id="19_uybqr"]
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_h25n6"]
+properties/0/path = NodePath(".:position")
+properties/0/spawn = true
+properties/0/replication_mode = 1
+properties/1/path = NodePath(".:rotation")
+properties/1/spawn = true
+properties/1/replication_mode = 1
+properties/2/path = NodePath("Head:rotation")
+properties/2/spawn = true
+properties/2/replication_mode = 1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6exrt"]
+shading_mode = 0
+albedo_color = Color(1, 0, 0, 1)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_rib4p"]
+material = SubResource("StandardMaterial3D_6exrt")
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_iof21"]
+radius = 0.447149
+
+[node name="FPS_Player" type="CharacterBody3D"]
+transform = Transform3D(0.15, 0, 0, 0, 0.15, 0, 0, 0, 0.15, 0, 0, 0)
+script = ExtResource("1_ucva2")
+initial_speed = 0.75
+jump_velocity = 2.5
+sprint_speed = 1.25
+input_left = "left"
+input_right = "right"
+input_forward = "forward"
+input_back = "backward"
+input_jump = "jump"
+
+[node name="PlayerSynchronizer" type="MultiplayerSynchronizer" parent="."]
+replication_config = SubResource("SceneReplicationConfig_h25n6")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+mesh = SubResource("CapsuleMesh_rib4p")
+
+[node name="Collider" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+shape = SubResource("CapsuleShape3D_iof21")
+
+[node name="Username" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.93978, 0)
+billboard = 1
+text = "PLAYER1
+"
+font = ExtResource("12_jqsml")
+
+[node name="Head" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.33333, 0)
+
+[node name="Camera3D" type="Camera3D" parent="Head"]
+unique_name_in_owner = true
+
+[node name="Weapon" parent="Head" node_paths=PackedStringArray("player_camera", "health_comp") instance=ExtResource("3_1rgqw")]
+unique_name_in_owner = true
+player_camera = NodePath("../Camera3D")
+health_comp = NodePath("../../HealthComponent")
+
+[node name="LocalProps" type="Node" parent="."]
+
+[node name="TouchControls" type="Control" parent="LocalProps"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="TouchControls" parent="LocalProps/TouchControls" instance=ExtResource("3_gv8k7")]
+visible = false
+
+[node name="PlayerUI" parent="LocalProps" node_paths=PackedStringArray("Weapon") instance=ExtResource("11_uybqr")]
+Weapon = NodePath("../../Head/Weapon")
+
+[node name="HealthComponent" type="Node" parent="."]
+script = ExtResource("10_uba6a")
+health = 100.0
+sheild = 100.0
+max_health = 100.0
+
+[node name="walking" type="AudioStreamPlayer3D" parent="."]
+stream = ExtResource("16_7dwj8")
+
+[node name="sprinting" type="AudioStreamPlayer3D" parent="."]
+stream = ExtResource("19_uybqr")
+
+[node name="StateMachine" type="Node" parent="." node_paths=PackedStringArray("CURRENT_STATE")]
+script = ExtResource("5_6h2uk")
+CURRENT_STATE = NodePath("IdlePlayerState")
+
+[node name="IdlePlayerState" type="Node" parent="StateMachine"]
+script = ExtResource("6_oo8kj")
+
+[node name="WalkingPlayerState" type="Node" parent="StateMachine"]
+script = ExtResource("7_8olml")
+
+[node name="JumpingPlayerState" type="Node" parent="StateMachine"]
+script = ExtResource("15_h3icc")
+
+[node name="SprintingPlayerState" type="Node" parent="StateMachine"]
+script = ExtResource("16_6lwow")
+
+[connection signal="game_started" from="." to="Head/Weapon" method="_on_fps_player_game_started"]
+[connection signal="died" from="HealthComponent" to="." method="_on_health_component_died"]
+[connection signal="health_changed" from="HealthComponent" to="." method="_on_health_component_health_changed"]
+[connection signal="sheild_changed" from="HealthComponent" to="." method="_on_health_component_sheild_changed"]

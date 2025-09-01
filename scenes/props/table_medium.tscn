@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3 uid="uid://sev6u0ugvtr8"]
+
+[ext_resource type="PackedScene" uid="uid://bpsyhv0fynunv" path="res://models/props/table_medium.glb" id="1_m1m6p"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_vtmm3"]
+size = Vector3(0.291016, 0.156567, 0.302734)
+
+[node name="table_medium" type="StaticBody3D"]
+
+[node name="table_medium" parent="." instance=ExtResource("1_m1m6p")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0765137, 0)
+shape = SubResource("BoxShape3D_vtmm3")

@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=3 uid="uid://b5yq1fiph8pap"]
+
+[ext_resource type="Script" uid="uid://bmevac5hsylpl" path="res://resources/weapons_res.gd" id="1_snhhi"]
+[ext_resource type="PackedScene" uid="uid://dkytfhkn4h2sh" path="res://weapons/Models/blasterL.glb" id="2_lmp46"]
+
+[node name="smgL" type="Node3D"]
+script = ExtResource("1_snhhi")
+weapon_name = "MP40"
+weapon_pos = Vector3(0.3, -0.165, -0.635)
+flash_pos = Vector3(0.175, -0.052, -0.75)
+weapon_type = "light"
+fire_rate = 0.2
+damage = 10.0
+
+[node name="blasterL2" parent="." instance=ExtResource("2_lmp46")]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0, 0, 0)

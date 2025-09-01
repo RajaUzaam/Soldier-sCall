@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=3 uid="uid://bl0ue60mfse16"]
+
+[ext_resource type="Script" uid="uid://bmevac5hsylpl" path="res://resources/weapons_res.gd" id="1_b0asv"]
+[ext_resource type="PackedScene" uid="uid://dq1hb7b6mbbni" path="res://weapons/Models/blasterM.glb" id="2_4m7ah"]
+
+[node name="PistolM" type="Node3D"]
+script = ExtResource("1_b0asv")
+weapon_name = "M1911"
+weapon_pos = Vector3(0.3, -0.165, -0.68)
+flash_pos = Vector3(0.175, -0.052, -0.75)
+weapon_type = "light"
+fire_rate = 0.4
+damage = 25.0
+
+[node name="blasterM2" parent="." instance=ExtResource("2_4m7ah")]
+transform = Transform3D(-1, 0, 8.74228e-08, 0, 1, 0, -8.74228e-08, 0, -1, 0, 0, 0)
